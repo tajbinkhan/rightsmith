@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="title">
+  <title id="title">Rightsmith: put the apps you use in Finder’s right-click menu</title>
+  <defs>
+    <linearGradient id="desktop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#48646b"/>
+      <stop offset="1" stop-color="#17242a"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="640" fill="url(#desktop)"/>
+
+  <g id="name" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <text x="68" y="282" font-size="114" font-weight="700" letter-spacing="-4">Rightsmith</text>
+    <text x="74" y="362" font-size="42">Put the apps you use</text>
+    <text x="74" y="416" font-size="42">in Finder’s right-click menu.</text>
+    <text x="74" y="494" font-size="28" fill="#c3d0d2">Free and open source, for Mac</text>
+  </g>
+
+  <g id="menu" transform="translate(716 118) scale(1.2)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="25">
+    <rect x="3" y="8" width="428" height="332" rx="20" fill="#0d1518" opacity="0.35"/>
+    <rect width="428" height="332" rx="20" fill="#f6f7f5"/>
+    <g fill="#5d686b">
+      <text x="28" y="46">New Folder</text>
+      <text x="28" y="90">Get Info</text>
+    </g>
+    <path d="M28 114h372" stroke="#cfd5d2" stroke-width="2"/>
+    <rect x="10" y="218" width="408" height="50" rx="11" fill="#c24a12"/>
+    <g fill="none" stroke="#1c2427" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+      <path transform="translate(26 130) scale(1.8)" d="M4 1.5h5L12.500 5v9.500h-8.500zM9 1.500V5h3.500M8.200 7.500v4.500M6 9.750h4.500"/>
+      <path transform="translate(26 178) scale(1.8)" d="M6.500 9.500l3-3M7 4.500l1.500-1.500a2.800 2.800 0 0 1 4 4L11 8.500M9 11.500L7.500 13a2.800 2.800 0 0 1-4-4L5 7.500"/>
+      <path transform="translate(26 229) scale(1.8)" stroke="#ffffff" d="M2 3h12v10H2zM4.500 6l2 2-2 2M8.500 10h3"/>
+      <path transform="translate(26 280) scale(1.8)" d="M2 3h12v10H2zM2 11l3.500-3.500 2.500 2.500 2-2L14 11.500M10.500 5.500v.01"/>
+    </g>
+    <g fill="#1c2427" font-weight="600">
+      <text x="68" y="154">New File</text>
+      <text x="68" y="202">Copy Path</text>
+      <text x="68" y="252" fill="#ffffff">Open in Terminal</text>
+      <text x="68" y="304">Open with Preview</text>
+    </g>
+  </g>
+
+  <path id="pointer" transform="translate(1131 410) scale(0.43)" d="M0 0v210l54-48 36 82 48-21-36-80h72z" fill="#ffffff" stroke="#17242a" stroke-width="16" stroke-linejoin="round"/>
+</svg>
