@@ -1,56 +1,54 @@
-# Rightsmith
+<p align="center">
+  <img src="./assets/readme/hero.svg" width="100%" alt="Rightsmith: put the apps you use in Finder's right-click menu. Free and open source, for Mac.">
+</p>
 
-A Mac app that finds your installed apps and puts the ones you choose in Finder's right-click menu.
+Rightsmith finds the apps on your Mac and suggests which ones are worth having a right-click away. Click **Add**, and they're in Finder's menu.
 
-## Features
+**[Download for Mac](https://github.com/tajbinkhan/rightsmith/releases/latest)** · Apple silicon, macOS 13 or later
 
-- Finds the apps on your Mac and suggests the ones worth having in the menu, with a reason for each.
-- Shows a live preview of the menu for empty space, folders and files.
-- Can show an app only for the files it says it can open.
-- Lets you rename and reorder items, or group them in one submenu.
-- Adds **New File**, **Copy Path** and **Copy Name**.
+<p align="center">
+  <img src="./assets/readme/app.png" width="100%" alt="The Rightsmith window. Suggested apps are listed on the left, each with a reason and an Add button. On the right is a live preview of the right-click menu, with the chosen items below it.">
+</p>
+
+## In Finder
+
+The menu changes with what you click. Terminal is there for a folder's empty space, and Preview is there for a picture.
+
+| Right-click empty space | Right-click a picture |
+| :---: | :---: |
+| <img src="./assets/readme/finder-empty-space.png" width="440" alt="Finder's menu on empty space, ending with New File, Copy Path, Open in Terminal and Open with Visual Studio Code."> | <img src="./assets/readme/finder-picture.png" width="440" alt="Finder's menu on a picture, with Copy Path, Copy Name, Open with Visual Studio Code and Open with Preview."> |
 
 ## Install
 
-Needs a Mac with Apple silicon and macOS 13 or later. So far it has only been tested on macOS 27.
-
 1. Download the zip from [Releases](https://github.com/tajbinkhan/rightsmith/releases/latest) and unzip it.
-2. Move **Rightsmith** to your Applications folder.
-3. Open it. macOS will block it the first time, because the app isn't notarized by Apple. Go to **System Settings → Privacy & Security**, scroll down, and click **Open Anyway**.
+2. Move **Rightsmith** to your Applications folder and open it.
+3. macOS will block it the first time, because the app isn't notarized by Apple. Go to **System Settings → Privacy & Security**, scroll down, and click **Open Anyway**.
 4. In Rightsmith, click **Turn on** if it says Finder isn't showing your menu yet.
 
-If you'd rather not run an app Apple hasn't checked, build it yourself with the steps below.
+If you'd rather not run an app Apple hasn't checked, you can [build it yourself](./docs/DEVELOPMENT.md#build).
 
-## How it works
+## Make the menu yours
 
-- **`src-tauri/`** (Rust): scans for apps, suggests useful ones, saves the menu, turns the Finder extension on.
-- **`src/`** (TypeScript): the window, with a live preview of the menu.
-- **`extension/`** (Swift): the Finder extension. macOS only loads these from an app bundle, so it can't be written in Tauri.
+- **Choose where each item shows:** empty space, folders or files.
+- **Keep it short:** show an app only for the files it can open.
+- **Arrange it:** rename items, drag them into order, or group them in one submenu.
+- **Add actions:** New File, Copy Path and Copy Name.
 
-The app saves the menu to `~/Library/Application Support/local.rightsmith/menu.json`. The extension reads that file each time you right-click, so changes show up at once and the app doesn't need to be open.
+The preview shows the result as you go. Changes reach Finder right away, and Rightsmith doesn't need to stay open.
 
-## Build
+<p align="center">
+  <img src="./assets/readme/app-files.png" width="100%" alt="Rightsmith previewing the menu for a .png file. The Actions list shows New File, Copy Path and Copy Name.">
+</p>
 
-Needs Rust, Node and Apple's Command Line Tools (not Xcode).
+## Good to know
 
-```bash
-npm install
-npm run app
-```
+- **Tested on one Mac so far,** running macOS 27.
+- **Your files stay on your Mac.** The Finder extension can read files so it can pass them to other apps. It only writes when you choose New File, and nothing is sent anywhere.
+- **iCloud Drive and other synced folders** may not show your items, because Finder can hide them there.
+- **Terminals only open folders,** because they would run some files as scripts.
+- **Kitty, Alacritty, WezTerm, Hyper and Tabby** aren't suggested, because they ignore the folder they're asked to open.
 
-The result is `build/Rightsmith.app`. Copy it to Applications, open it, and click **Turn on**.
-
-`npm run tauri dev` works for the window, but Finder only sees the extension in the built app.
-
-Run the Rust tests with `cargo test` in `src-tauri/`.
-
-## Limits
-
-- The app isn't notarized, which needs a paid Apple Developer account. That is why macOS blocks it the first time.
-- The Finder extension can read your files, to pass their location to other apps. It only writes when you choose **New File**, and nothing is sent anywhere.
-- Finder may hide extension items in folders managed by iCloud Drive or other sync apps.
-- Terminals are only ever given folders, because they would run some files as scripts.
-- Kitty, Alacritty, WezTerm, Hyper and Tabby aren't suggested: they ignore the folder they're asked to open.
+Built with Tauri, Rust and Swift. See [how it works and how to build it](./docs/DEVELOPMENT.md).
 
 ## Licence
 
