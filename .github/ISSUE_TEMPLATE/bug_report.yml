@@ -1,0 +1,55 @@
+name: Something isn't working
+description: Report a problem with Rightsmith or its items in Finder's menu
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This report is public. Remove private file and folder names from anything you paste or attach.
+        For a security problem, [report it privately](https://github.com/tajbinkhan/rightsmith/security/advisories/new) instead.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where did it happen?
+      options:
+        - Right-clicking empty space in a folder
+        - Right-clicking a folder
+        - Right-clicking a file
+        - In the Rightsmith window
+        - Installing or opening Rightsmith
+        - Somewhere else
+    validations:
+      required: true
+  - type: input
+    id: rightsmith-version
+    attributes:
+      label: Rightsmith version
+      description: Select Rightsmith in your Applications folder and choose File → Get Info.
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: input
+    id: macos-version
+    attributes:
+      label: macOS version
+      description: Apple menu → About This Mac.
+      placeholder: "27.3"
+    validations:
+      required: true
+  - type: input
+    id: other-app
+    attributes:
+      label: Which app were you trying to open?
+      description: Leave this empty if it doesn't apply.
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else?
+      description: Screenshots help. Say if the folder is in iCloud Drive, another synced folder or an external disk.
