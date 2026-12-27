@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rightsmith</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main>
+      <section class="library" aria-label="Your apps">
+        <header class="bar" data-tauri-drag-region>
+          <input id="search" type="search" placeholder="Search your apps" aria-label="Search your apps" autocomplete="off" spellcheck="false" />
+        </header>
+        <div id="tabs" class="segments" role="group" aria-label="Show"></div>
+        <ul id="library" class="rows"></ul>
+      </section>
+      <section class="editor" aria-label="Your right-click menu">
+        <header class="bar" data-tauri-drag-region>
+          <span class="bar-label" data-tauri-drag-region>Right-click on</span>
+          <div id="contexts" class="segments" role="group" aria-label="Right-click on"></div>
+          <select id="sample" aria-label="File type to preview"></select>
+        </header>
+        <div id="notice"></div>
+        <div id="stage" class="stage" aria-label="Menu preview"></div>
+        <div id="options" class="options"></div>
+        <ol id="items" class="rows items"></ol>
+      </section>
+    </main>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

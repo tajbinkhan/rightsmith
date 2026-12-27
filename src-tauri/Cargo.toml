@@ -1,0 +1,33 @@
+[package]
+name = "rightsmith"
+version = "0.1.0"
+description = "Choose which apps appear in Finder's right-click menu"
+edition = "2021"
+license = "MIT"
+publish = false
+
+[lib]
+name = "rightsmith_lib"
+crate-type = ["rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+plist = "1"
+base64 = "0.22"
+objc2 = "0.6"
+objc2-foundation = "0.3"
+objc2-app-kit = "0.3"
+objc2-core-graphics = "0.3"
+objc2-uniform-type-identifiers = "0.3"
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+lto = "thin"
+strip = false
