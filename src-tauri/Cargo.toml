@@ -1,6 +1,6 @@
 [package]
 name = "rightsmith"
-version = "0.1.0"
+version = "0.1.1"
 description = "Choose which apps appear in Finder's right-click menu"
 edition = "2021"
 license = "MIT"
